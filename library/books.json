@@ -1,0 +1,758 @@
+[
+  {
+    "isbn": "9780132350884",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9780262033848",
+    "title": "Introduction to Algorithms",
+    "author": "Thomas H. Cormen",
+    "category": "Computing",
+    "available": 0
+  },
+  {
+    "isbn": "9780141439518",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "category": "Literature",
+    "available": 1
+  },
+  {
+    "isbn": "9780553380163",
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9780078022159",
+    "title": "Database System Concepts",
+    "author": "Abraham Silberschatz",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9780743273565",
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "category": "Literature",
+    "available": 2
+  },
+  {
+    "isbn": "9780134610993",
+    "title": "Artificial Intelligence: A Modern Approach",
+    "author": "Stuart Russell",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9780062316097",
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "category": "History",
+    "available": 0
+  },
+  {
+    "isbn": "9780201853933",
+    "title": "The art of computer programming",
+    "author": "Donald Knuth",
+    "category": "Computing",
+    "available": 3
+  },
+  {
+    "isbn": "9780070004221",
+    "title": "Structure and Interpretation of Computer Programs (SICP)",
+    "author": "Harold Abelson",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9780442207649",
+    "title": "The psychology of computer programming",
+    "author": "Gerald M. Weinberg",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9780818502507",
+    "title": "BASIC",
+    "author": "Robert J. Bent",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9780262220699",
+    "title": "Concepts, techniques, and models of computer programming",
+    "author": "Peter Van Roy",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9788448132149",
+    "title": "Software Engineering",
+    "author": "Roger S. Pressman",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9780201006506",
+    "title": "The Mythical Man-Month",
+    "author": "Frederick P. Brooks",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9780201544350",
+    "title": "Object-Oriented Software Engineering",
+    "author": "Ivar Jacobson",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9780849314452",
+    "title": "Introduction to software engineering",
+    "author": "Ronald J. Leach",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9781430243151",
+    "title": "Managing Humans",
+    "author": "Michael Lopp",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9787302331094",
+    "title": "Artificial intelligence",
+    "author": "Stuart J. Russell",
+    "category": "Computing",
+    "available": 3
+  },
+  {
+    "isbn": "9780241237199",
+    "title": "Life 3.0",
+    "author": "Max Tegmark",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9780195671544",
+    "title": "Artificial Intelligence and Intelligent Systems",
+    "author": "N. P. Padhy",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9780525558620",
+    "title": "Human Compatible",
+    "author": "Stuart J. Russell",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9780895121882",
+    "title": "Understanding Artificial Intelligence",
+    "author": "Henry C. Mishkoff",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9780201591187",
+    "title": "Data structures, algorithms, and software principles in C",
+    "author": "Thomas A. Standish",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9788131803349",
+    "title": "Design Analysis and Algorithms",
+    "author": "Hari Mohan Pandey",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9780929306322",
+    "title": "Data structures, algorithms, and applications in C++",
+    "author": "Sartaj Sahni",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9780072450538",
+    "title": "Data Structures, Algorithms and Applications in Java",
+    "author": "Sartaj Sahni",
+    "category": "Computing",
+    "available": 2
+  },
+  {
+    "isbn": "9780070278936",
+    "title": "Data structures, algorithms, and object-oriented programming",
+    "author": "Gregory L. Heileman",
+    "category": "Computing",
+    "available": 1
+  },
+  {
+    "isbn": "9788806173678",
+    "title": "Ficciones",
+    "author": "Jorge Luis Borges",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9780765305367",
+    "title": "The Science Fiction Hall of Fame -- Volume One",
+    "author": "Robert Silverberg",
+    "category": "Fiction",
+    "available": 1
+  },
+  {
+    "isbn": "9780434009534",
+    "title": "Cryptonomicon",
+    "author": "Neal Stephenson",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9780061795299",
+    "title": "Smoke and Mirrors",
+    "author": "Neil Gaiman",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9780739456880",
+    "title": "Wild seed",
+    "author": "Octavia E. Butler",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9788381887038",
+    "title": "Hothouse",
+    "author": "Brian W. Aldiss",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9780586024386",
+    "title": "Slan",
+    "author": "A. E. van Vogt",
+    "category": "Fiction",
+    "available": 1
+  },
+  {
+    "isbn": "9780008117498",
+    "title": "Foundation",
+    "author": "Isaac Asimov",
+    "category": "Fiction",
+    "available": 1
+  },
+  {
+    "isbn": "9780425028094",
+    "title": "To your scattered bodies go",
+    "author": "Philip José Farmer",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9780060744724",
+    "title": "Gold",
+    "author": "Isaac Asimov",
+    "category": "Fiction",
+    "available": 1
+  },
+  {
+    "isbn": "9780373106110",
+    "title": "Fantasy Girl",
+    "author": "Carole Mortimer",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9780263798241",
+    "title": "Her Christmas Fantasy",
+    "author": "Penny Jordan",
+    "category": "Fiction",
+    "available": 1
+  },
+  {
+    "isbn": "9780373108404",
+    "title": "Fantasy",
+    "author": "Emma Darcy",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9780671271015",
+    "title": "My Secret Garden",
+    "author": "Nancy Friday",
+    "category": "Fiction",
+    "available": 1
+  },
+  {
+    "isbn": "9780425235898",
+    "title": "Fantasy in death",
+    "author": "Nora Roberts",
+    "category": "Fiction",
+    "available": 2
+  },
+  {
+    "isbn": "9780393034264",
+    "title": "The Norton book of classical literature",
+    "author": "Bernard MacGregor Walker Knox",
+    "category": "Literature",
+    "available": 2
+  },
+  {
+    "isbn": "9780694011100",
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "category": "Literature",
+    "available": 2
+  },
+  {
+    "isbn": "9780006547853",
+    "title": "Orlando",
+    "author": "Virginia Woolf",
+    "category": "Literature",
+    "available": 2
+  },
+  {
+    "isbn": "9788424927882",
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "category": "Literature",
+    "available": 1
+  },
+  {
+    "isbn": "9781601121783",
+    "title": "The Moon Pool",
+    "author": "A. Merritt",
+    "category": "Literature",
+    "available": 1
+  },
+  {
+    "isbn": "9780156724005",
+    "title": "A Poetry Handbook",
+    "author": "Mary Oliver",
+    "category": "Literature",
+    "available": 2
+  },
+  {
+    "isbn": "9780060080624",
+    "title": "Halloween Howls",
+    "author": "Lee B. Hopkins",
+    "category": "Literature",
+    "available": 1
+  },
+  {
+    "isbn": "9781428614352",
+    "title": "Poetics",
+    "author": "Aristotle",
+    "category": "Literature",
+    "available": 2
+  },
+  {
+    "isbn": "9780155826106",
+    "title": "Sound and sense",
+    "author": "Laurence Perrine",
+    "category": "Literature",
+    "available": 1
+  },
+  {
+    "isbn": "9780594099369",
+    "title": "The Renaissance, Studies in Art and Poetry",
+    "author": "Walter Pater",
+    "category": "Literature",
+    "available": 2
+  },
+  {
+    "isbn": "9788177091878",
+    "title": "Concepts of physics",
+    "author": "Harish Chandra Verma",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9780471332350",
+    "title": "Fundamentals of physics",
+    "author": "David Halliday",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9780201207286",
+    "title": "Conceptual physics",
+    "author": "Paul G. Hewitt",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9780130352569",
+    "title": "Physics",
+    "author": "Douglas C. Giancoli",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9780716728719",
+    "title": "Physical chemistry",
+    "author": "Peter W. Atkins",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9780273678380",
+    "title": "Biology",
+    "author": "Neil Alexander Campbell",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9780135188743",
+    "title": "Campbell biology",
+    "author": "Lisa A. Urry",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9780815332183",
+    "title": "Molecular Biology of the Cell",
+    "author": "Bruce Alberts",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9789389971248",
+    "title": "Objective NCERT at your FINGERTIPS for NEET-AIIMS - Biology",
+    "author": "MTG Editorial Board",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9788479035051",
+    "title": "Molecular biology of the gene",
+    "author": "James D. Watson",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9781292021522",
+    "title": "Chemistry",
+    "author": "Theodore L. Brown",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9780470178485",
+    "title": "Organic Chemistry",
+    "author": "T. W. Graham Solomons",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9780618388035",
+    "title": "Introductory Chemistry",
+    "author": "Steven S. Zumdahl",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9781441888501",
+    "title": "Perfect chemistry",
+    "author": "Simone Elkeles",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9781644738269",
+    "title": "Lessons in Chemistry",
+    "author": "Bonnie Garmus",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9780393918786",
+    "title": "21st Century Astronomy",
+    "author": "Jeffrey S. Hester",
+    "category": "Science",
+    "available": 3
+  },
+  {
+    "isbn": "9781337399920",
+    "title": "Foundations of astronomy",
+    "author": "Michael A. Seeds",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9780470481455",
+    "title": "Astronomy",
+    "author": "Dinah L. Moché",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9780368702969",
+    "title": "Astronomy for amateurs",
+    "author": "Camille Flammarion",
+    "category": "Science",
+    "available": 1
+  },
+  {
+    "isbn": "9780030062285",
+    "title": "Introductory astronomy and astrophysics",
+    "author": "Michael Zeilik",
+    "category": "Science",
+    "available": 2
+  },
+  {
+    "isbn": "9780802713735",
+    "title": "Salt",
+    "author": "Mark Kurlansky",
+    "category": "History",
+    "available": 1
+  },
+  {
+    "isbn": "9781558590540",
+    "title": "A world history of photography",
+    "author": "Naomi Rosenblum",
+    "category": "History",
+    "available": 2
+  },
+  {
+    "isbn": "9786055381318",
+    "title": "Science and technology in world history",
+    "author": "James E. McClellan III",
+    "category": "History",
+    "available": 1
+  },
+  {
+    "isbn": "9780130628046",
+    "title": "Prentice Hall World History",
+    "author": "Elisabeth Gaynor Ellis",
+    "category": "History",
+    "available": 2
+  },
+  {
+    "isbn": "9781845137144",
+    "title": "The world history of animation",
+    "author": "Stephen Cavalier",
+    "category": "History",
+    "available": 1
+  },
+  {
+    "isbn": "9781419179105",
+    "title": "The Problems of Philosophy",
+    "author": "Bertrand Russell",
+    "category": "Philosophy",
+    "available": 3
+  },
+  {
+    "isbn": "9789354993633",
+    "title": "The Story of Philosophy",
+    "author": "Will Durant",
+    "category": "Philosophy",
+    "available": 2
+  },
+  {
+    "isbn": "9780671314002",
+    "title": "A History of Western Philosophy",
+    "author": "Bertrand Russell",
+    "category": "Philosophy",
+    "available": 2
+  },
+  {
+    "isbn": "9780041810103",
+    "title": "Indian philosophy",
+    "author": "Sarvepalli Radhakrishnan",
+    "category": "Philosophy",
+    "available": 2
+  },
+  {
+    "isbn": "9782020219495",
+    "title": "Sofies verden",
+    "author": "Jostein Gaarder",
+    "category": "Philosophy",
+    "available": 1
+  },
+  {
+    "isbn": "9780435021986",
+    "title": "Heinemann Mathematics",
+    "author": "Scottish Primary Mathematics Group",
+    "category": "Mathematics",
+    "available": 1
+  },
+  {
+    "isbn": "9780471862512",
+    "title": "Advanced Engineering Mathematics",
+    "author": "Erwin Kreyszig",
+    "category": "Mathematics",
+    "available": 2
+  },
+  {
+    "isbn": "9780495391326",
+    "title": "Discrete Mathematics with Applications",
+    "author": "Susanna S. Epp",
+    "category": "Mathematics",
+    "available": 1
+  },
+  {
+    "isbn": "9781260091991",
+    "title": "Discrete Mathematics and Its Applications",
+    "author": "Kenneth H. Rosen",
+    "category": "Mathematics",
+    "available": 2
+  },
+  {
+    "isbn": "9780078607882",
+    "title": "Mathematics",
+    "author": "McGraw-Hill",
+    "category": "Mathematics",
+    "available": 1
+  },
+  {
+    "isbn": "9780060439279",
+    "title": "Economics",
+    "author": "Richard G. Lipsey",
+    "category": "Business",
+    "available": 2
+  },
+  {
+    "isbn": "9780030252310",
+    "title": "Principles of Economics",
+    "author": "N. Gregory Mankiw",
+    "category": "Business",
+    "available": 1
+  },
+  {
+    "isbn": "9780133406788",
+    "title": "Economic development",
+    "author": "Michael P. Todaro",
+    "category": "Business",
+    "available": 2
+  },
+  {
+    "isbn": "9780786102938",
+    "title": "The worldly philosophers",
+    "author": "Robert L. Heilbroner",
+    "category": "Business",
+    "available": 2
+  },
+  {
+    "isbn": "9780465081455",
+    "title": "Basic economics",
+    "author": "Thomas Sowell",
+    "category": "Business",
+    "available": 2
+  },
+  {
+    "isbn": "9780130081162",
+    "title": "Effective small business management",
+    "author": "Norman M. Scarborough",
+    "category": "Business",
+    "available": 2
+  },
+  {
+    "isbn": "9780324323429",
+    "title": "Small business management",
+    "author": "Justin Gooderl Longenecker",
+    "category": "Business",
+    "available": 1
+  },
+  {
+    "isbn": "9780389000259",
+    "title": "Business Management",
+    "author": "John A. Shubin",
+    "category": "Business",
+    "available": 1
+  },
+  {
+    "isbn": "9780136109594",
+    "title": "Essentials of Entrepreneurship and Small Business Management",
+    "author": "Norman M. Scarborough",
+    "category": "Business",
+    "available": 2
+  },
+  {
+    "isbn": "9781015924888",
+    "title": "Introduction To Business Management",
+    "author": "Edward Brown",
+    "category": "Business",
+    "available": 1
+  },
+  {
+    "isbn": "9781701851412",
+    "title": "Dark Psychology",
+    "author": "Modern Psychology Publishing",
+    "category": "Psychology",
+    "available": 2
+  },
+  {
+    "isbn": "9781522057031",
+    "title": "Dream Psychology",
+    "author": "Sigmund Freud",
+    "category": "Psychology",
+    "available": 1
+  },
+  {
+    "isbn": "9780205114320",
+    "title": "Psychology",
+    "author": "Robert A. Baron",
+    "category": "Psychology",
+    "available": 2
+  },
+  {
+    "isbn": "9780133551631",
+    "title": "Educational psychology",
+    "author": "Anita Woolfolk Hoy",
+    "category": "Psychology",
+    "available": 1
+  },
+  {
+    "isbn": "9780894643996",
+    "title": "The psychology of money",
+    "author": "Henry Clay Lindgren",
+    "category": "Psychology",
+    "available": 2
+  },
+  {
+    "isbn": "9780810919600",
+    "title": "Art history",
+    "author": "Marilyn Stokstad",
+    "category": "Art",
+    "available": 2
+  },
+  {
+    "isbn": "9780871923004",
+    "title": "Discovering art history",
+    "author": "Gerald F. Brommer",
+    "category": "Art",
+    "available": 2
+  },
+  {
+    "isbn": "9781536433975",
+    "title": "Maus I",
+    "author": "Art Spiegelman",
+    "category": "Art",
+    "available": 2
+  },
+  {
+    "isbn": "9780470099100",
+    "title": "Art history for dummies",
+    "author": "Jesse Bryant Wilder",
+    "category": "Art",
+    "available": 1
+  },
+  {
+    "isbn": "9780064301176",
+    "title": "Feminism and art history",
+    "author": "Norma Broude",
+    "category": "Art",
+    "available": 1
+  }
+]

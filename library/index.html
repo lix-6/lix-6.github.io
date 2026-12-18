@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Know Book · Catalogue</title>
+  <link rel="stylesheet" href="../demo.css">
+  <style>
+    :root { --ink:#17233a; --muted:#54657b; --paper:#f5f7fa; --line:#dce3eb; --accent:#1f4e79; }
+    nav strong { color: var(--accent); }
+    article img { background: #f4f6fa; padding: 10px; border-radius: 7px; }
+    .stock { color: var(--accent); font-weight: 600; }
+  </style>
+  <script type="module" src="library.js"></script>
+</head>
+<body>
+  <header><nav><strong>Know Book</strong><a href="../#library">返回项目集</a></nav></header>
+  <main>
+    <div class="row"><h1>Catalogue</h1><button id="shelf" aria-pressed="false">My loans &amp; holds</button></div>
+    <p lang="zh-CN">浏览器演示 · 借阅和预约记录仅保存在本机。</p>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Title, author or ISBN…" aria-label="Search">
+      <select id="category" aria-label="Category"><option value="">All categories</option></select>
+      <select id="stock" aria-label="Availability"><option value="">All titles</option><option value="yes">Available</option><option value="no">On loan</option></select>
+      <button id="clear">Clear filters</button>
+    </div>
+    <p id="count" role="status">Loading books…</p>
+    <section class="grid" id="books" aria-label="Books"></section>
+  </main>
+</body>
+</html>
