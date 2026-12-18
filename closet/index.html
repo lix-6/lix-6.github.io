@@ -16,8 +16,19 @@
     figure { margin:0; width:100px; text-align:center; font-size:13px; overflow-wrap:anywhere; }
     figure img { width:100%; height:86px; object-fit:contain; background:white; border-radius:10px; }
     @media(max-width:620px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    #editor { width: min(590px, 96vw); max-height: 94dvh; padding: 18px; }
+    #templates { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+    #templates button { padding: 5px; font-size: 13px; }
+    #templates img { height: 66px; width: 100%; object-fit: contain; display:block; background:white; border-radius: 6px; }
+    #preview { width: 90px; height: 90px; object-fit: contain; }
+    .photo { display:flex; align-items:center; gap:14px; }
+    .photo .row { justify-content:flex-start; gap:6px; }
+    .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    #tags { display:flex; flex-wrap:wrap; gap:10px; border:0; padding:0; }
+    #tags label { display:flex; align-items:center; }
+    #photo-error { color:#983619; }
   </style>
-  <script type="module" src="closet.js"></script>
+  <script type="module" src="closet.js?v=photos"></script>
 </head>
 <body>
   <header><nav><strong>Smart Closet</strong><a href="../#closet">返回项目集</a></nav></header>
@@ -39,12 +50,29 @@
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="item-form">
       <h2 id="editor-title">Add item</h2>
-      <label>Template<select id="template"></select></label>
-      <label>Name<input id="name" required maxlength="45" pattern=".*\S.*"></label>
-      <label>Category<select id="type"></select></label>
-      <label>Warmth<select id="warmth"></select></label>
-      <label>Occasion<select id="tag"><option>Any</option></select></label>
-      <div class="row"><button id="cancel" type="button">Cancel</button><button class="primary">Save</button></div>
+      <div id="templates" role="group" aria-label="Start from a template"></div>
+      <div class="photo">
+        <img id="preview" alt="Garment photo preview">
+        <div>
+          <div class="row">
+            <button type="button" id="choose-photo">Photo library</button>
+            <button type="button" id="take-photo">Take photo</button>
+            <button type="button" id="remove-photo" hidden>Use template image</button>
+          </div>
+          <input type="file" id="album" accept="image/*" hidden>
+          <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+          <p lang="zh-CN">照片仅保存在本机浏览器，手机可调用相机。</p>
+        </div>
+      </div>
+      <div class="fields">
+        <label>Name<input id="name" required maxlength="45" pattern=".*\S.*"></label>
+        <label>Colour<input id="colour" required maxlength="32" pattern=".*\S.*"></label>
+        <label>Category<select id="type"></select></label>
+        <label>Warmth<select id="warmth"></select></label>
+      </div>
+      <fieldset id="tags"><legend>Wear it for · leave blank for any occasion</legend></fieldset>
+      <p role="alert" id="photo-error" hidden></p>
+      <div class="row"><button id="cancel" type="button">Cancel</button><button id="save" class="primary">Save</button></div>
     </form>
   </dialog>
 </body>

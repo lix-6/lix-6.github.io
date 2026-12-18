@@ -12,20 +12,36 @@ const occasions = ["Class", "Work", "Exercise", "Outdoors"];
 const storageKey = "smartcloset.wardrobe";
 const wardrobe = JSON.parse(localStorage.getItem(storageKey)) ?? templates.slice();
 let editing;
+let draft;
+let photoVersion = 0;
+const colours = { t_shirt: "White", shirt: "White", sweater: "Beige", jeans: "Blue", coat: "Beige", sneakers: "White" };
+const tags = item => item.tags ?? (item.tag === "Any" ? [] : [item.tag]);
 for (const type of categories) {
   get("category").add(new Option(type));
   get("type").add(new Option(type));
 }
 for (const occasion of occasions) {
-  get("tag").add(new Option(occasion));
+  const label = document.createElement("label");
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.value = occasion;
+  label.append(checkbox, occasion);
+  get("tags").append(label);
   get("occasion").add(new Option(occasion));
 }
-for (const item of templates) get("template").add(new Option(item.name, item.image));
+for (const item of templates) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.image = item.image;
+  button.append(photo(item), item.name);
+  button.onclick = () => fill(item);
+  get("templates").append(button);
+}
 for (let i = 1; i <= 5; i++) get("warmth").add(new Option(i + " / 5", i));
 
 function photo(item) {
   const img = new Image();
-  img.src = item.image + ".webp";
+  img.src = item.photo || item.image + ".webp";
   img.alt = "";
   return img;
 }
@@ -39,7 +55,7 @@ function suggest() {
   const outfit = get("outfit");
   outfit.replaceChildren();
   function score(item) {
-    return Math.abs(item.warmth - target) - (item.tag === occasion ? 1.5 : 0);
+    return Math.abs(item.warmth - target) - (tags(item).includes(occasion) ? 1.5 : 0);
   }
   for (const type of categories) {
     if (type === "Outerwear" && !needCoat) continue;
@@ -58,10 +74,71 @@ function suggest() {
     + (missing.length ? " Missing items · " + missing.join(", ") : "");
 }
 
-function fill(item) {
-  get("template").value = item.image;
-  for (const key of ["name", "type", "warmth", "tag"]) get(key).value = item[key];
+function showPhoto() {
+  get("preview").src = draft.photo || draft.image + ".webp";
+  get("remove-photo").hidden = !draft.photo;
+  for (const button of get("templates").children) {
+    button.setAttribute("aria-pressed", String(button.dataset.image === draft.image));
+  }
 }
+
+function showError(text) {
+  get("photo-error").hidden = !text;
+  get("photo-error").textContent = text;
+}
+
+function fill(item) {
+  photoVersion++;
+  get("save").disabled = false;
+  showError("");
+  draft = { ...item };
+  for (const key of ["name", "type", "warmth"]) get(key).value = item[key];
+  get("colour").value = item.colour ?? colours[item.image];
+  for (const box of document.querySelectorAll("#tags input")) box.checked = tags(item).includes(box.value);
+  showPhoto();
+}
+
+async function loadPhoto(file) {
+  if (!file) return;
+  const version = ++photoVersion;
+  get("save").disabled = true;
+  showError("");
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+    if (version !== photoVersion) return;
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, 720 / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext("2d");
+    context.fillStyle = "white";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    draft.photo = canvas.toDataURL("image/jpeg", 0.82);
+    showPhoto();
+  } catch {
+    if (version === photoVersion) showError("无法读取图片，请选择 JPG、PNG 或 WebP 图片。");
+  } finally {
+    bitmap?.close();
+    if (version === photoVersion) get("save").disabled = false;
+  }
+}
+
+for (const [button, input] of [["choose-photo", "album"], ["take-photo", "camera"]]) {
+  get(button).onclick = () => get(input).click();
+  get(input).onchange = event => {
+    loadPhoto(event.target.files[0]);
+    event.target.value = "";
+  };
+}
+get("remove-photo").onclick = () => {
+  photoVersion++;
+  get("save").disabled = false;
+  delete draft.photo;
+  showError("");
+  showPhoto();
+};
 
 function edit(index) {
   editing = index;
@@ -70,9 +147,18 @@ function edit(index) {
   get("editor").showModal();
 }
 
-function save() {
-  localStorage.setItem(storageKey, JSON.stringify(wardrobe));
+function save(next) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(next));
+  } catch {
+    const error = "浏览器存储空间不足或不可用，修改未保存。请检查浏览器设置或清理部分衣物照片。";
+    if (get("editor").open) showError(error);
+    else alert(error);
+    return false;
+  }
+  wardrobe.splice(0, wardrobe.length, ...next);
   render();
+  return true;
 }
 
 function render() {
@@ -84,7 +170,7 @@ function render() {
     const title = document.createElement("h2");
     title.textContent = item.name;
     const info = document.createElement("p");
-    info.textContent = item.type + " · " + item.tag + " · Warmth " + item.warmth + "/5";
+    info.textContent = [item.type, item.colour ?? colours[item.image], tags(item).join(", ") || "Any", "Warmth " + item.warmth + "/5"].join(" · ");
     const actions = document.createElement("div");
     actions.className = "row";
     const change = document.createElement("button");
@@ -94,8 +180,7 @@ function render() {
     remove.textContent = "Delete";
     remove.onclick = () => {
       if (!confirm("Remove " + item.name + " from your wardrobe?")) return;
-      wardrobe.splice(index, 1);
-      save();
+      save(wardrobe.filter((_, position) => position !== index));
     };
     actions.append(change, remove);
     article.append(photo(item), title, info, actions);
@@ -105,16 +190,17 @@ function render() {
   if (!get("suggestion").hidden) suggest();
 }
 
-get("template").onchange = () => fill(templates[get("template").selectedIndex]);
 get("item-form").onsubmit = event => {
   event.preventDefault();
-  wardrobe[editing ?? wardrobe.length] = {
-    image: get("template").value, name: get("name").value.trim(),
-    type: get("type").value, warmth: Number(get("warmth").value), tag: get("tag").value,
+  if (get("save").disabled) return;
+  const next = wardrobe.slice();
+  next[editing ?? next.length] = {
+    image: draft.image, photo: draft.photo, name: get("name").value.trim(),
+    colour: get("colour").value.trim(), type: get("type").value, warmth: Number(get("warmth").value),
+    tags: [...document.querySelectorAll("#tags input:checked")].map(box => box.value),
   };
   get("category").value = "";
-  save();
-  get("editor").close();
+  if (save(next)) get("editor").close();
 };
 get("add").onclick = () => edit();
 get("cancel").onclick = () => get("editor").close();

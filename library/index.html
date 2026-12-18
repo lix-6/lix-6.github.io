@@ -3,21 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Know Book · Catalogue</title>
+  <title>Know Book · Borrowing &amp; Returns</title>
   <link rel="stylesheet" href="../demo.css">
   <style>
     :root { --ink:#17233a; --muted:#54657b; --paper:#f5f7fa; --line:#dce3eb; --accent:#1f4e79; }
     nav strong { color: var(--accent); }
     article img { background: #f4f6fa; padding: 10px; border-radius: 7px; }
     .stock { color: var(--accent); font-weight: 600; }
+    .panel { padding: 18px; margin: 18px 0; border: 1px solid var(--line); background: white; border-radius: 12px; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; text-align: left; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th { background: var(--paper); }
+    td:not(:first-child), th { white-space: nowrap; }
+    td button { margin-right: 5px; }
+    button:disabled { opacity: .5; cursor: default; }
+    #message { color: var(--accent); font-weight: 600; }
+    #reader { max-width: 100%; }
+    form.filters { display:flex; align-items:end; }
+    #desk .filters > label { flex: 1 1 190px; min-width: 0; }
   </style>
-  <script type="module" src="library.js"></script>
+  <script type="module" src="library.js?v=desk"></script>
 </head>
 <body>
   <header><nav><strong>Know Book</strong><a href="../#library">返回项目集</a></nav></header>
   <main>
-    <div class="row"><h1>Catalogue</h1><button id="shelf" aria-pressed="false">My loans &amp; holds</button></div>
+    <div class="row" id="tabs">
+      <div class="row">
+        <button data-view="self">Borrowing &amp; Returns</button>
+        <button data-view="desk">Circulation Desk</button>
+        <button data-view="catalogue">Catalogue</button>
+      </div>
+      <select id="reader" aria-label="Demo reader"></select>
+    </div>
     <p lang="zh-CN">浏览器演示 · 借阅和预约记录仅保存在本机。</p>
+    <p id="message" role="status">Loading…</p>
+    <section id="self" hidden>
+      <div class="panel">
+        <h1>Borrowing &amp; Returns</h1>
+        <p id="limits"></p>
+        <form id="lookup" class="filters">
+          <input type="search" id="query" aria-label="Book title, author or barcode" placeholder="Book title, author or barcode" value="Clean Code">
+          <button class="primary">Find item</button>
+        </form>
+        <div class="scroll" id="copies"></div>
+      </div>
+      <div class="panel"><h2>My active loans</h2><div class="scroll" id="active"></div></div>
+      <div class="panel"><h2>My returns</h2><div class="scroll" id="returns"></div></div>
+    </section>
+    <section id="desk" hidden>
+      <div class="panel">
+        <h1>Circulation Desk</h1>
+        <form id="assist" class="filters">
+          <label>Reader username or ID<input id="user" list="readers" value="alice" required></label>
+          <datalist id="readers"></datalist>
+          <label>Copy barcode<input id="barcode" value="KB-0001" required></label>
+          <button class="primary">Borrow for reader</button>
+        </form>
+        <p id="accounts"></p>
+      </div>
+      <div class="panel">
+        <h2>Loan records</h2>
+        <div class="filters">
+          <input id="who" type="search" aria-label="Reader username or ID" placeholder="Reader username or ID">
+          <input id="what" type="search" aria-label="Book title or barcode" placeholder="Book title or barcode">
+          <select id="status" aria-label="Loan status"><option value="">All statuses</option><option>Borrowed</option><option>Returned</option><option>Overdue</option></select>
+          <button id="clear-records">Clear filters</button>
+        </div>
+        <div class="scroll" id="records"></div>
+      </div>
+    </section>
+    <section id="catalogue" hidden>
+    <div class="row"><h1>Catalogue</h1><button id="shelf" aria-pressed="false">My loans &amp; holds</button></div>
     <div class="filters">
       <input id="search" type="search" placeholder="Title, author or ISBN…" aria-label="Search">
       <select id="category" aria-label="Category"><option value="">All categories</option></select>
@@ -26,6 +83,7 @@
     </div>
     <p id="count" role="status">Loading books…</p>
     <section class="grid" id="books" aria-label="Books"></section>
+    </section>
   </main>
 </body>
 </html>
